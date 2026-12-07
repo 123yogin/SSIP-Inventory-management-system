@@ -894,8 +894,8 @@
         }
     </style>
     <script>
-        // Replace this with your actual OpenWeatherMap API key
-        const WEATHER_API_KEY = '4d8fb5b93d4af21d66a2948710284366';
+        // Read from the OPENWEATHER_API_KEY environment variable (see config.py)
+        const WEATHER_API_KEY = '{{ config.OPENWEATHER_API_KEY }}';
     </script>
 </head>
 <body>

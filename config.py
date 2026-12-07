@@ -9,7 +9,7 @@ class Config:
     # Use this MySQL connection string. Replace placeholders with actual values.
     SQLALCHEMY_DATABASE_URI = (
         os.environ.get('DATABASE_URL') or 
-        'mysql+pymysql://root:root@localhost/userdb'
+        'mysql+pymysql://USER:PASSWORD@localhost/DBNAME'
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
@@ -23,6 +23,9 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     REMEMBER_COOKIE_HTTPONLY = True
 
+    # OpenWeatherMap key for the weather page (set OPENWEATHER_API_KEY in the environment)
+    OPENWEATHER_API_KEY = os.environ.get('OPENWEATHER_API_KEY', '')
+
     # Upload Configuration
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB max file size
     UPLOAD_FOLDER = 'uploads'
@@ -31,9 +34,9 @@ class Config:
     MAIL_SERVER = 'smtp.gmail.com'
     MAIL_PORT = 587
     MAIL_USE_TLS = True
-    MAIL_USERNAME = 'parmaryogin04@gmail.com'
-    MAIL_PASSWORD = 'emdk hsou ogeu unrl'
-    MAIL_DEFAULT_SENDER = 'parmaryogin04@gmail.com'
+    MAIL_USERNAME = os.environ.get('MAIL_USERNAME')
+    MAIL_PASSWORD = os.environ.get('MAIL_PASSWORD')
+    MAIL_DEFAULT_SENDER = os.environ.get('MAIL_DEFAULT_SENDER') or os.environ.get('MAIL_USERNAME')
 
 class DevelopmentConfig(Config):
     DEBUG = True
